@@ -28,8 +28,8 @@ public class PlayerData : MonoBehaviour
     {
         filePath = Application.persistentDataPath + "/playerdata.json";
 
-        SaveData();  // lưu thử
-        LoadData();  // load thử
+        SaveData();  // lưu file
+      
     }
 
     public void SaveData()
@@ -54,47 +54,6 @@ public class PlayerData : MonoBehaviour
         File.WriteAllText(filePath, json);
 
         Debug.Log("Dữ liệu đã được lưu tại: " + filePath);
-    }
-
-    public void LoadData()
-    {
-        if (File.Exists(filePath))
-        {
-            string json = File.ReadAllText(filePath);
-            PlayerSaveData data = JsonUtility.FromJson<PlayerSaveData>(json);
-
-            Debug.Log("Int: " + data.myInt);
-            Debug.Log("Float: " + data.myFloat);
-            Debug.Log("Double: " + data.myDouble);
-            Debug.Log("Bool: " + data.myBool);
-            Debug.Log("Char: " + data.myChar);
-            Debug.Log("String: " + data.myString);
-
-            foreach (int num in data.Numbers)
-            {
-                Debug.Log("Array Numbers: " + num);
-            }
-
-            foreach (string n in data.Names)
-            {
-                Debug.Log("Array Names: " + n);
-            }
-
-            // Convert lại thành Dictionary khi load
-            Dictionary<int, string> loadedDict = new Dictionary<int, string>();
-            for (int i = 0; i < data.dictKeys.Count; i++)
-            {
-                loadedDict[data.dictKeys[i]] = data.dictValues[i];
-            }
-
-            foreach (var entry in loadedDict)
-            {
-                Debug.Log("Dict: " + entry.Key + " - " + entry.Value);
-            }
-        }
-        else
-        {
-            Debug.LogWarning("Không tìm thấy file JSON để load!");
-        }
-    }
+    }   
+    
 }

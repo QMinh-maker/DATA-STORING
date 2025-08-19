@@ -54,7 +54,7 @@ public class PlayerDataLoader : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("⚠ Không tìm thấy file JSON để load!");
+            Debug.LogWarning("Không tìm thấy file JSON để load!");
         }
     }
 }
